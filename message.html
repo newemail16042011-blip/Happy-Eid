@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Message For You</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(to bottom, #0a0a1a 0%, #1a1a3a 50%, #0d0d2b 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            position: relative;
+            perspective: 1000px;
+        }
+
+        /* Stars Container */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite ease-in-out;
+            box-shadow: 0 0 10px white, 0 0 20px white;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Moon */
+        .moon {
+            position: absolute;
+            top: 8%;
+            right: 15%;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle at 30% 30%, #fffef0 0%, #f5f5dc 50%, #e8e8d0 100%);
+            border-radius: 50%;
+            box-shadow: 
+                0 0 60px rgba(255, 255, 240, 0.6),
+                0 0 120px rgba(255, 255, 220, 0.4),
+                inset -15px -15px 30px rgba(200, 200, 180, 0.3);
+            z-index: 2;
+            animation: moonGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes moonGlow {
+            0%, 100% { box-shadow: 0 0 60px rgba(255, 255, 240, 0.6), 0 0 120px rgba(255, 255, 220, 0.4), inset -15px -15px 30px rgba(200, 200, 180, 0.3); }
+            50% { box-shadow: 0 0 80px rgba(255, 255, 240, 0.8), 0 0 150px rgba(255, 255, 220, 0.5), inset -15px -15px 30px rgba(200, 200, 180, 0.3); }
+        }
+
+        .moon::before {
+            content: '';
+            position: absolute;
+            top: 15%;
+            left: 20%;
+            width: 25px;
+            height: 25px;
+            background: rgba(200, 200, 180, 0.3);
+            border-radius: 50%;
+        }
+
+        .moon::after {
+            content: '';
+            position: absolute;
+            top: 45%;
+            left: 55%;
+            width: 18px;
+            height: 18px;
+            background: rgba(200, 200, 180, 0.2);
+            border-radius: 50%;
+        }
+
+        /* 3D Clouds */
+        .clouds-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 3;
+            pointer-events: none;
+            transform-style: preserve-3d;
+        }
+
+        .cloud-3d {
+            position: absolute;
+            transform-style: preserve-3d;
+            animation: cloudFloat 20s ease-in-out infinite;
+        }
+
+        .cloud-layer {
+            position: absolute;
+            background: linear-gradient(180deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.05) 100%);
+            border-radius: 50%;
+            filter: blur(15px);
+        }
+
+        @keyframes cloudFloat {
+            0%, 100% { transform: translateX(0) translateY(0) rotateY(0deg); }
+            25% { transform: translateX(50px) translateY(-10px) rotateY(5deg); }
+            50% { transform: translateX(100px) translateY(0) rotateY(0deg); }
+            75% { transform: translateX(50px) translateY(10px) rotateY(-5deg); }
+        }
+
+        @keyframes cloudDrift {
+            0% { transform: translateX(-200px) translateZ(0); }
+            100% { transform: translateX(calc(100vw + 200px)) translateZ(0); }
+        }
+
+        /* Shooting Stars */
+        .shooting-star {
+            position: absolute;
+            width: 150px;
+            height: 3px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.9), rgba(255,255,255,0.3), transparent);
+            opacity: 0;
+            z-index: 4;
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(255,255,255,0.8);
+        }
+
+        @keyframes shoot {
+            0% { opacity: 1; transform: translateX(0) translateY(0) scale(1); }
+            50% { opacity: 1; }
+            100% { opacity: 0; transform: translateX(400px) translateY(400px) scale(0.5); }
+        }
+
+        /* 3D Stars Background Layer */
+        .stars-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            transform: translateZ(-500px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Back Button */
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+
+        .back-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            padding-top: 80px;
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .message-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 
+                0 40px 80px rgba(0, 0, 0, 0.4),
+                0 0 150px rgba(255, 182, 193, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .message-card h1 {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 30px;
+            color: #ffb6c1;
+            text-shadow: 0 0 30px rgba(255, 182, 193, 0.8), 0 0 60px rgba(255, 182, 193, 0.4);
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 30px rgba(255, 182, 193, 0.6), 0 0 60px rgba(255, 182, 193, 0.3); }
+            50% { text-shadow: 0 0 50px rgba(255, 182, 193, 1), 0 0 100px rgba(255, 182, 193, 0.6); }
+        }
+
+        .message-content {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            text-align: justify;
+            color: #fff;
+            opacity: 0.9;
+        }
+
+        .message-content p {
+            margin-bottom: 20px;
+        }
+
+        .highlight {
+            color: #ffb6c1;
+            font-weight: 500;
+        }
+
+        .quote {
+            font-style: italic;
+            padding: 20px;
+            margin: 20px 0;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            border-left: 4px solid #ffb6c1;
+        }
+
+        .signature {
+            margin-top: 30px;
+            text-align: center;
+            color: #ffb6c1;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .video-section {
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        .video-section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #ffb6c1;
+        }
+
+        video {
+            width: 100%;
+            max-width: 700px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            cursor: pointer;
+        }
+
+        .play-hint {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #aaa;
+            font-style: italic;
+        }
+
+        /* Responsive for iPhone 12/13/14 */
+        @media (max-width: 768px) {
+            .back-btn {
+                top: 15px;
+                left: 15px;
+                width: 45px;
+                height: 45px;
+            }
+            
+            .container {
+                padding: 20px 15px;
+                padding-top: 70px;
+            }
+            
+            .message-card {
+                padding: 25px 15px;
+                border-radius: 20px;
+            }
+            
+            .message-card h1 {
+                font-size: 1.4rem;
+                margin-bottom: 20px;
+            }
+            
+            .message-content {
+                font-size: 0.95rem;
+                line-height: 1.7;
+                text-align: left;
+            }
+            
+            .message-content p {
+                margin-bottom: 15px;
+            }
+            
+            .quote {
+                padding: 15px;
+                margin: 15px 0;
+            }
+            
+            .video-section {
+                margin-top: 30px;
+            }
+            
+            .video-section h2 {
+                font-size: 1.3rem;
+            }
+            
+            video {
+                border-radius: 10px;
+            }
+        }
+
+        /* iPhone 12/13/14 specific */
+        @media (min-width: 390px) and (max-width: 414px) {
+            .container {
+                padding: 15px 12px;
+                padding-top: 65px;
+            }
+            
+            .message-card {
+                padding: 20px 12px;
+            }
+            
+            .message-card h1 {
+                font-size: 1.3rem;
+            }
+            
+            .message-content {
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Mobile Responsive Styles */
+        @media (max-width: 480px) {
+            body {
+                overflow-x: hidden;
+            }
+            
+            .back-btn {
+                width: 42px !important;
+                height: 42px !important;
+                top: 12px !important;
+                left: 12px !important;
+            }
+            
+            .container {
+                padding: 15px 10px;
+                padding-top: 70px;
+            }
+            
+            .message-card {
+                padding: 20px 12px;
+                border-radius: 20px;
+            }
+            
+            .message-card h1 {
+                font-size: 1.2rem;
+                margin-bottom: 15px;
+            }
+            
+            .message-content {
+                font-size: 0.85rem;
+                line-height: 1.6;
+            }
+            
+            .message-content p {
+                margin-bottom: 12px;
+            }
+            
+            .quote {
+                padding: 12px;
+                margin: 12px 0;
+            }
+            
+            .highlight {
+                font-size: 1rem;
+            }
+            
+            .video-section {
+                margin-top: 25px;
+            }
+            
+            .video-section h2 {
+                font-size: 1.1rem;
+            }
+            
+            .play-hint {
+                font-size: 0.8rem;
+            }
+            
+            .signature {
+                font-size: 0.95rem;
+                margin-top: 20px;
+            }
+            
+            .moon {
+                width: 60px !important;
+                height: 60px !important;
+                top: 4% !important;
+                right: 8% !important;
+            }
+        }
+
+        /* iPhone Notch Support */
+        @supports (padding: max(0px)) {
+            body {
+                padding-left: max(20px, env(safe-area-inset-left));
+                padding-right: max(20px, env(safe-area-inset-right));
+                padding-top: max(20px, env(safe-area-inset-top));
+                padding-bottom: max(20px, env(safe-area-inset-bottom));
+            }
+        }
+
+        /* Touch optimization */
+        @media (hover: none) and (pointer: coarse) {
+            .back-btn {
+                -webkit-tap-highlight-color: transparent;
+                tap-highlight-color: transparent;
+            }
+            
+            .back-btn:active {
+                transform: scale(0.95);
+            }
+            
+            video {
+                -webkit-tap-highlight-color: transparent;
+            }
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 3D Stars Background -->
+    <div class="stars-layer" id="starsLayer"></div>
+
+    <!-- Stars -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Moon -->
+    <div class="moon"></div>
+
+    <!-- 3D Clouds -->
+    <div class="clouds-container" id="clouds"></div>
+
+    <!-- Back Button -->
+    <a href="main.html" class="back-btn" title="Go Back">
+        <svg viewBox="0 0 24 24">
+            <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+        </svg>
+    </a>
+
+    <div class="container">
+        <div class="message-card">
+            <h1>💝 A Message For You 💝</h1>
+            
+            <div class="message-content">
+                <p>
+                    Zanib, I know I've already said a lot in the previous message. But there's something more I need to tell you from the bottom of my heart...
+                </p>
+                
+                <p>
+                    Last time when you messaged me on TikTok and asked me to delete your photos, and even said, "Who knows with guys like you, they could do anything"... just remember one thing.
+                </p>
+                
+                <p>
+                    If I were truly like those guys, you would be crying today and I would be laughing at you.
+                </p>
+                
+                <p>
+                    But you know me very well... I have always respected you, and I still do. I know you belong to someone else now, and I respect that fact. It just hurt me that the person I give so much respect to could say something like that about me. I am not one of those people who play with someone's honor or memories.
+                </p>
+                
+                <div class="quote">
+                    "I know that you belong to someone else now, and I truly respect that fact... The truth is, I just can't move on. I tried twice, but I failed. I swear to God, I am never going to try to move on again in my life. I hope you stay happy with whoever you are with."
+                </div>
+                <p>And you really think I was in a relationship with you just because I wanted Spanish papers? You're being silly. If that’s what I wanted, I would have gone to Aliza. She was already asking me to marry her. If papers were my goal, I could have married her and gotten them easily. I would have ended up as an owner of one of her father’s restaurants—he has maybe 4 or 6 of them. I would have had a father figure, a business, and a happy life. But you're wrong—not everyone uses love just to get papers. Just because someone did that to your cousin doesn't mean every guy is the same.</p>
+                <p>
+                    Anyway... I am your lover, and Nusrat Fateh Ali Khan said something very beautiful about lovers:
+                </p>
+                
+                <p class="highlight" style="text-align: center; font-size: 1.3rem;">
+                    "True lovers never bring shame upon their beloved."
+                </p>
+            </div>
+
+            <div class="signature">
+                With love and respect, always yours 🤍
+            </div>
+
+            <!-- Video Section -->
+            <div class="video-section">
+                <h2>🎵 Qawali</h2>
+                <video id="myVideo" controls playsinline preload="metadata">
+                    <source src="qawali.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <p class="play-hint">Click to play the video 🎥</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create Stars
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 300; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = Math.random() * 4 + 1 + 'px';
+                star.style.height = star.style.width;
+                star.style.animationDelay = Math.random() * 3 + 's';
+                star.style.animationDuration = (Math.random() * 2 + 1) + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Create 3D Clouds
+        function createClouds() {
+            const cloudsContainer = document.getElementById('clouds');
+            
+            for (let i = 0; i < 15; i++) {
+                const cloudWrapper = document.createElement('div');
+                cloudWrapper.className = 'cloud-3d';
+                cloudWrapper.style.top = (Math.random() * 50 + 5) + '%';
+                cloudWrapper.style.left = (Math.random() * 100 - 50) + '%';
+                cloudWrapper.style.animationDelay = Math.random() * 20 + 's';
+                cloudWrapper.style.animationDuration = (Math.random() * 10 + 15) + 's';
+                
+                for (let j = 0; j < 5; j++) {
+                    const layer = document.createElement('div');
+                    layer.className = 'cloud-layer';
+                    layer.style.width = (Math.random() * 100 + 80) + 'px';
+                    layer.style.height = (Math.random() * 50 + 30) + 'px';
+                    layer.style.left = (j * 30) + 'px';
+                    layer.style.top = (Math.random() * 20 - 10) + 'px';
+                    layer.style.transform = `translateZ(${j * 30}px)`;
+                    layer.style.opacity = 0.3 + (j * 0.1);
+                    cloudWrapper.appendChild(layer);
+                }
+                
+                cloudsContainer.appendChild(cloudWrapper);
+            }
+
+            for (let i = 0; i < 10; i++) {
+                const cloud = document.createElement('div');
+                cloud.className = 'cloud-layer';
+                cloud.style.position = 'absolute';
+                cloud.style.top = (Math.random() * 60 + 10) + '%';
+                cloud.style.width = (Math.random() * 250 + 150) + 'px';
+                cloud.style.height = (Math.random() * 80 + 50) + 'px';
+                cloud.style.animation = `cloudDrift ${Math.random() * 30 + 30}s linear infinite`;
+                cloud.style.animationDelay = (Math.random() * 30) + 's';
+                cloud.style.opacity = 0.15;
+                cloud.style.transform = `translateZ(${Math.random() * 100}px)`;
+                cloudsContainer.appendChild(cloud);
+            }
+        }
+
+        // Create Shooting Stars
+        function createShootingStars() {
+            setInterval(() => {
+                const star = document.createElement('div');
+                star.className = 'shooting-star';
+                star.style.left = Math.random() * 60 + '%';
+                star.style.top = Math.random() * 40 + '%';
+                star.style.animation = 'shoot 1.2s ease-out forwards';
+                
+                document.body.appendChild(star);
+                
+                setTimeout(() => {
+                    star.remove();
+                }, 1200);
+            }, 3000);
+        }
+
+        // Initialize background elements
+        createStars();
+        createClouds();
+        createShootingStars();
+    </script>
+</body>
+</html>

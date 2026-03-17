@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Permission - For Zanib 🤍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(to bottom, #0a0a1a 0%, #1a1a3a 50%, #0d0d2b 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            position: relative;
+            perspective: 1000px;
+        }
+
+        /* Stars Container */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite ease-in-out;
+            box-shadow: 0 0 10px white, 0 0 20px white;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Moon */
+        .moon {
+            position: absolute;
+            top: 8%;
+            right: 15%;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle at 30% 30%, #fffef0 0%, #f5f5dc 50%, #e8e8d0 100%);
+            border-radius: 50%;
+            box-shadow: 
+                0 0 60px rgba(255, 255, 240, 0.6),
+                0 0 120px rgba(255, 255, 220, 0.4),
+                inset -15px -15px 30px rgba(200, 200, 180, 0.3);
+            z-index: 2;
+            animation: moonGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes moonGlow {
+            0%, 100% { box-shadow: 0 0 60px rgba(255, 255, 240, 0.6), 0 0 120px rgba(255, 255, 220, 0.4), inset -15px -15px 30px rgba(200, 200, 180, 0.3); }
+            50% { box-shadow: 0 0 80px rgba(255, 255, 240, 0.8), 0 0 150px rgba(255, 255, 220, 0.5), inset -15px -15px 30px rgba(200, 200, 180, 0.3); }
+        }
+
+        .moon::before {
+            content: '';
+            position: absolute;
+            top: 15%;
+            left: 20%;
+            width: 25px;
+            height: 25px;
+            background: rgba(200, 200, 180, 0.3);
+            border-radius: 50%;
+        }
+
+        .moon::after {
+            content: '';
+            position: absolute;
+            top: 45%;
+            left: 55%;
+            width: 18px;
+            height: 18px;
+            background: rgba(200, 200, 180, 0.2);
+            border-radius: 50%;
+        }
+
+        /* 3D Clouds */
+        .clouds-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 3;
+            pointer-events: none;
+            transform-style: preserve-3d;
+        }
+
+        .cloud-3d {
+            position: absolute;
+            transform-style: preserve-3d;
+            animation: cloudFloat 20s ease-in-out infinite;
+        }
+
+        .cloud-layer {
+            position: absolute;
+            background: linear-gradient(180deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.05) 100%);
+            border-radius: 50%;
+            filter: blur(15px);
+        }
+
+        @keyframes cloudFloat {
+            0%, 100% { transform: translateX(0) translateY(0) rotateY(0deg); }
+            25% { transform: translateX(50px) translateY(-10px) rotateY(5deg); }
+            50% { transform: translateX(100px) translateY(0) rotateY(0deg); }
+            75% { transform: translateX(50px) translateY(10px) rotateY(-5deg); }
+        }
+
+        @keyframes cloudDrift {
+            0% { transform: translateX(-200px) translateZ(0); }
+            100% { transform: translateX(calc(100vw + 200px)) translateZ(0); }
+        }
+
+        /* Shooting Stars */
+        .shooting-star {
+            position: absolute;
+            width: 150px;
+            height: 3px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.9), rgba(255,255,255,0.3), transparent);
+            opacity: 0;
+            z-index: 4;
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(255,255,255,0.8);
+        }
+
+        @keyframes shoot {
+            0% {
+                opacity: 1;
+                transform: translateX(0) translateY(0) scale(1);
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translateX(400px) translateY(400px) scale(0.5);
+            }
+        }
+
+        /* Main Content - Center Card */
+        .content {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Card */
+        .main-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 30px 35px;
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            text-align: center;
+            max-width: 420px;
+            width: 85%;
+            animation: cardFloat 6s ease-in-out infinite, fadeInUp 1s ease-out;
+            transform-style: preserve-3d;
+            box-shadow: 
+                0 30px 60px rgba(0, 0, 0, 0.4),
+                0 0 100px rgba(255, 182, 193, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(40px) scale(0.95); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0) scale(1); 
+            }
+        }
+
+        @keyframes cardFloat {
+            0%, 100% { 
+                transform: translateY(0) rotateX(0deg) rotateY(0deg); 
+            }
+            50% { 
+                transform: translateY(-15px) rotateX(1deg) rotateY(1deg); 
+            }
+        }
+
+        .main-card h1 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 30px rgba(255, 182, 193, 0.6), 0 0 60px rgba(255, 182, 193, 0.3);
+            color: #ffb6c1;
+            animation: glow 3s ease-in-out infinite;
+            letter-spacing: 2px;
+        }
+
+        @keyframes glow {
+            0%, 100% { 
+                text-shadow: 0 0 30px rgba(255, 182, 193, 0.6), 0 0 60px rgba(255, 182, 193, 0.3); 
+            }
+            50% { 
+                text-shadow: 0 0 40px rgba(255, 182, 193, 0.9), 0 0 80px rgba(255, 182, 193, 0.5); 
+            }
+        }
+
+        .question {
+            color: white;
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 25px 70px;
+            font-size: 1.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            color: white;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.4);
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(255, 105, 180, 0.6);
+        }
+
+        /* 3D Stars Background Layer */
+        .stars-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            transform: translateZ(-500px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Mobile Responsive Styles */
+        @media (max-width: 480px) {
+            body {
+                overflow-x: hidden;
+            }
+            
+            .moon {
+                width: 70px !important;
+                height: 70px !important;
+                top: 5% !important;
+                right: 10% !important;
+            }
+            
+            .moon::before {
+                width: 15px !important;
+                height: 15px !important;
+            }
+            
+            .moon::after {
+                width: 10px !important;
+                height: 10px !important;
+            }
+            
+            .main-card {
+                padding: 20px 15px !important;
+                width: 92% !important;
+                max-width: none !important;
+            }
+            
+            .main-card h1 {
+                font-size: 1.5rem !important;
+                margin-bottom: 15px !important;
+            }
+            
+            .question {
+                font-size: 1rem !important;
+                margin-bottom: 25px !important;
+                line-height: 1.6 !important;
+            }
+            
+            .buttons {
+                flex-direction: column;
+                gap: 15px !important;
+            }
+            
+            .btn {
+                padding: 15px 40px !important;
+                font-size: 1rem !important;
+                width: 100%;
+                max-width: 200px;
+            }
+        }
+
+        /* iPhone Notch Support */
+        @supports (padding: max(0px)) {
+            body {
+                padding-left: max(20px, env(safe-area-inset-left));
+                padding-right: max(20px, env(safe-area-inset-right));
+                padding-top: max(20px, env(safe-area-inset-top));
+                padding-bottom: max(20px, env(safe-area-inset-bottom));
+            }
+        }
+
+        /* Touch optimization */
+        @media (hover: none) and (pointer: coarse) {
+            .btn {
+                -webkit-tap-highlight-color: transparent;
+                tap-highlight-color: transparent;
+            }
+            
+            .btn:active {
+                transform: scale(0.95);
+            }
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 3D Stars Background -->
+    <div class="stars-layer" id="starsLayer"></div>
+
+    <!-- Stars -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Moon -->
+    <div class="moon"></div>
+
+    <!-- 3D Clouds -->
+    <div class="clouds-container" id="clouds"></div>
+
+    <!-- Main Content -->
+    <div class="content">
+        <div class="main-card">
+            <h1>For Zanib 🤍</h1>
+            <p class="question">Ek choti si baat puchni thi… 🤍<br><br>Kya tum ready ho?<br><br>Is dafa sirf "Yes" ka option hai… kyun ke mujhe pehle se pata tha tum "No" hi bolo gi, aur main risk le nahi sakta 😄</p>
+ 
+            <div class="buttons">
+                <button class="btn btn-yes" onclick="sayYes()">Yes ❤️</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create Stars
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 300; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = Math.random() * 4 + 1 + 'px';
+                star.style.height = star.style.width;
+                star.style.animationDelay = Math.random() * 3 + 's';
+                star.style.animationDuration = (Math.random() * 2 + 1) + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Create 3D Clouds
+        function createClouds() {
+            const cloudsContainer = document.getElementById('clouds');
+            
+            for (let i = 0; i < 15; i++) {
+                const cloudWrapper = document.createElement('div');
+                cloudWrapper.className = 'cloud-3d';
+                cloudWrapper.style.top = (Math.random() * 50 + 5) + '%';
+                cloudWrapper.style.left = (Math.random() * 100 - 50) + '%';
+                cloudWrapper.style.animationDelay = Math.random() * 20 + 's';
+                cloudWrapper.style.animationDuration = (Math.random() * 10 + 15) + 's';
+                
+                // Create multiple layers for 3D effect
+                for (let j = 0; j < 5; j++) {
+                    const layer = document.createElement('div');
+                    layer.className = 'cloud-layer';
+                    layer.style.width = (Math.random() * 100 + 80) + 'px';
+                    layer.style.height = (Math.random() * 50 + 30) + 'px';
+                    layer.style.left = (j * 30) + 'px';
+                    layer.style.top = (Math.random() * 20 - 10) + 'px';
+                    layer.style.transform = `translateZ(${j * 30}px)`;
+                    layer.style.opacity = 0.3 + (j * 0.1);
+                    cloudWrapper.appendChild(layer);
+                }
+                
+                cloudsContainer.appendChild(cloudWrapper);
+            }
+
+            // Add drifting clouds
+            for (let i = 0; i < 10; i++) {
+                const cloud = document.createElement('div');
+                cloud.className = 'cloud-layer';
+                cloud.style.position = 'absolute';
+                cloud.style.top = (Math.random() * 60 + 10) + '%';
+                cloud.style.width = (Math.random() * 250 + 150) + 'px';
+                cloud.style.height = (Math.random() * 80 + 50) + 'px';
+                cloud.style.animation = `cloudDrift ${Math.random() * 30 + 30}s linear infinite`;
+                cloud.style.animationDelay = (Math.random() * 30) + 's';
+                cloud.style.opacity = 0.15;
+                cloud.style.transform = `translateZ(${Math.random() * 100}px)`;
+                cloudsContainer.appendChild(cloud);
+            }
+        }
+
+        // Create Shooting Stars
+        function createShootingStars() {
+            setInterval(() => {
+                const star = document.createElement('div');
+                star.className = 'shooting-star';
+                star.style.left = Math.random() * 60 + '%';
+                star.style.top = Math.random() * 40 + '%';
+                star.style.animation = 'shoot 1.2s ease-out forwards';
+                document.body.appendChild(star);
+
+                setTimeout(() => {
+                    star.remove();
+                }, 1200);
+            }, 2500);
+        }
+
+        function sayYes() {
+            window.location.href = 'main.html';
+        }
+
+        // Initialize
+        createStars();
+        createClouds();
+        createShootingStars();
+    </script>
+</body>
+</html>

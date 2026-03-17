@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Videos for Zanib 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(to bottom, #0a0a1a 0%, #1a1a3a 50%, #0d0d2b 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            position: relative;
+            padding: 20px;
+        }
+
+        /* Balloons */
+        .balloons {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .balloon {
+            position: absolute;
+            bottom: -150px;
+            width: 80px;
+            height: 100px;
+            border-radius: 50%;
+            animation: floatUp linear infinite;
+            opacity: 0.85;
+            box-shadow: inset -10px -10px 20px rgba(0,0,0,0.2);
+        }
+
+        .balloon::before {
+            content: '';
+            position: absolute;
+            top: 95px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 60px;
+            background: rgba(255,255,255,0.6);
+        }
+
+        .balloon::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 15px;
+            height: 25px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            transform: rotate(30deg);
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.85;
+            }
+            100% {
+                transform: translateY(-120vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .balloon:nth-child(1) { background: #ff6b6b; left: 5%; animation-duration: 12s; animation-delay: 0s; }
+        .balloon:nth-child(2) { background: #ffd93d; left: 15%; animation-duration: 14s; animation-delay: 1s; }
+        .balloon:nth-child(3) { background: #6bcb77; left: 25%; animation-duration: 11s; animation-delay: 2s; }
+        .balloon:nth-child(4) { background: #4d96ff; left: 35%; animation-duration: 13s; animation-delay: 0.5s; }
+        .balloon:nth-child(5) { background: #ff69b4; left: 45%; animation-duration: 15s; animation-delay: 1.5s; }
+        .balloon:nth-child(6) { background: #a855f7; left: 55%; animation-duration: 12s; animation-delay: 2.5s; }
+        .balloon:nth-child(7) { background: #f97316; left: 65%; animation-duration: 14s; animation-delay: 0.8s; }
+        .balloon:nth-child(8) { background: #22d3ee; left: 75%; animation-duration: 11s; animation-delay: 1.8s; }
+        .balloon:nth-child(9) { background: #ec4899; left: 85%; animation-duration: 13s; animation-delay: 3s; }
+        .balloon:nth-child(10) { background: #84cc16; left: 92%; animation-duration: 15s; animation-delay: 2.2s; }
+
+        /* Floating Hearts */
+        .hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 30px;
+            animation: heartFloat linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes heartFloat {
+            0% {
+                transform: translateY(100vh) scale(0.5) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100px) scale(1) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Moon */
+        .moon {
+            position: absolute;
+            top: 8%;
+            right: 15%;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle at 30% 30%, #fffef0 0%, #f5f5dc 50%, #e8e8d0 100%);
+            border-radius: 50%;
+            box-shadow: 
+                0 0 40px rgba(255, 255, 240, 0.5),
+                0 0 80px rgba(255, 255, 220, 0.3),
+                inset -10px -10px 20px rgba(200, 200, 180, 0.3);
+            z-index: 2;
+            animation: moonGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes moonGlow {
+            0%, 100% { box-shadow: 0 0 40px rgba(255, 255, 240, 0.5), 0 0 80px rgba(255, 255, 220, 0.3), inset -10px -10px 20px rgba(200, 200, 180, 0.3); }
+            50% { box-shadow: 0 0 60px rgba(255, 255, 240, 0.7), 0 0 100px rgba(255, 255, 220, 0.4), inset -10px -10px 20px rgba(200, 200, 180, 0.3); }
+        }
+
+        /* Main Container */
+        .container {
+            text-align: center;
+            color: white;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 10;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .top-line {
+            font-size: 1.4rem;
+            color: #ffb6c1;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(255, 182, 193, 0.6);
+            animation: pulse 2s ease-in-out infinite;
+            font-style: italic;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 1; text-shadow: 0 0 30px rgba(255, 182, 193, 0.9); }
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(45deg, #ff1493, #ff69b4, #db7093, #c71585);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: none;
+            margin-bottom: 10px;
+            animation: gradientShift 3s ease infinite, glow 2s ease-in-out infinite alternate;
+            margin-top: 40px;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 10px rgba(255, 105, 180, 0.5)); }
+            to { filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.8)); }
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: #c71585;
+            margin-bottom: 30px;
+            text-shadow: 0 0 15px rgba(199, 21, 133, 0.4);
+        }
+
+        /* Video Pairs */
+        .video-pair {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-bottom: 50px;
+        }
+
+        .video-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0.15) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.4);
+            border-radius: 20px;
+            padding: 12px;
+            flex: 1;
+            min-width: 150px;
+            max-width: 260px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.4);
+        }
+
+        .video-card h3 {
+            color: #c71585;
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .video-card video {
+            width: 100%;
+            border-radius: 10px;
+            background: rgba(0,0,0,0.3);
+            max-height: 150px;
+        }
+
+        /* Back Button */
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+
+        .back-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                overflow-x: hidden;
+            }
+            
+            h1 { 
+                font-size: 1.2rem !important; 
+                margin-top: 50px !important;
+            }
+            
+            .subtitle { 
+                font-size: 1rem !important; 
+            }
+            
+            .top-line {
+                font-size: 1rem !important;
+                padding: 0 10px;
+            }
+            
+            .video-pair {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px !important;
+            }
+            
+            .video-card {
+                width: 100%;
+                max-width: 100%;
+                padding: 8px !important;
+            }
+            
+            .video-card h3 {
+                font-size: 0.85rem !important;
+            }
+            
+            .video-card video {
+                max-height: 180px !important;
+            }
+            
+            .moon {
+                width: 60px !important;
+                height: 60px !important;
+                top: 4% !important;
+                right: 8% !important;
+            }
+            
+            .back-btn {
+                width: 42px !important;
+                height: 42px !important;
+                top: 12px !important;
+                left: 12px !important;
+            }
+        }
+
+        /* iPhone Notch Support */
+        @supports (padding: max(0px)) {
+            body {
+                padding-left: max(20px, env(safe-area-inset-left));
+                padding-right: max(20px, env(safe-area-inset-right));
+                padding-top: max(20px, env(safe-area-inset-top));
+                padding-bottom: max(20px, env(safe-area-inset-bottom));
+            }
+        }
+
+        /* Touch optimization */
+        @media (hover: none) and (pointer: coarse) {
+            .back-btn {
+                -webkit-tap-highlight-color: transparent;
+                tap-highlight-color: transparent;
+            }
+            
+            .back-btn:active {
+                transform: scale(0.95);
+            }
+            
+            video {
+                -webkit-tap-highlight-color: transparent;
+            }
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Back Button -->
+    <a href="main.html" class="back-btn" title="Go Back">
+        <svg viewBox="0 0 24 24">
+            <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+        </svg>
+    </a>
+
+
+    <!-- Moon -->
+    <div class="moon"></div>
+
+    <!-- Hearts -->
+    <div class="hearts" id="hearts"></div>
+
+    <div class="container">
+        <p class="top-line">💕 Really  sorry Zanib... By the way, you must be thinking when did I ever ask you to love me or do all this for me, right? heheheheh LOL." 💕</p>
+        <h1>"Zainab, tell me one thing: did Fariyah forward you that 21-minute voice note that I sent her in March 2025?"</h1>
+        <h2>💕 Videos for You 💕</h2>
+        <p class="subtitle">For my special person - Zanib</p>
+
+        <!-- Pair 1: Love & Heart -->
+        <div class="video-pair">
+            <div class="video-card">
+                <h3>💝 My Love For You</h3>
+                <video controls playsinline preload="metadata">
+                    <source src="💝..mp4" type="video/mp4">
+                </video>
+            </div>
+            <div class="video-card">
+                <h3>🎬 First Video</h3>
+                <video controls playsinline preload="metadata">
+                    <source src=".....mp4" type="video/mp4">
+                </video>
+            </div>
+        </div>
+
+        <!-- Pair 2: Just You & Heyyy -->
+        <div class="video-pair">
+            <div class="video-card">
+                <h3>🥺 Just You Zanib</h3>
+                <video controls playsinline preload="metadata">
+                    <source src="ak bs tum zanib.mp4" type="video/mp4">
+                </video>
+            </div>
+            <div class="video-card">
+                <h3>heeyyyyy.......</h3>
+                <video controls playsinline preload="metadata">
+                    <source src="heeyyyy.......mp4" type="video/mp4">
+                </video>
+            </div>
+        </div>
+
+        <!-- Pair 3: Can't Express & Still My Choice -->
+        <div class="video-pair">
+            <div class="video-card">
+                <h3>💖 I Can't Express My Love</h3>
+                <video controls playsinline preload="metadata">
+                    <source src="Ma cha kr b tumsy safrat nhi kr skat yr.mp4" type="video/mp4">
+                </video>
+            </div>
+            <div class="video-card">
+                <h3>❤️ You Are Still My Choice</h3>
+                <video controls playsinline preload="metadata">
+                    <source src="or tu moja abi b har hal ma chiya.mp4" type="video/mp4">
+                </video>
+            </div>
+        </div>
+
+        <!-- Pair 4: Beautiful Inside Out & Girl Like You -->
+        <div class="video-pair">
+            <div class="video-card">
+                <h3>✨ Beautiful Inside And Out</h3>
+                <video controls playsinline preload="metadata">
+                    <source src="tum bhot beautfull  face sy or dil sy b.mp4" type="video/mp4">
+                </video>
+            </div>
+            <div class="video-card">
+                <h3>🌸 A Girl Like You I've Never Seen</h3>
+                <video controls playsinline preload="metadata">
+                    <source src="Tum Jesi larki  wallah aj tk nho dehki zanib.mp4" type="video/mp4">
+                </video>
+            </div>
+        </div>
+
+        <!-- Pair 5: Still Remember & Qawali -->
+        <div class="video-pair">
+            <div class="video-card">
+                <h3>💭 I Still Remember Falling In Love</h3>
+                <video controls playsinline preload="metadata">
+                    <source src="wallah tumko jo starting  moja sy pyr howa tha aj b yaad ata h.mp4" type="video/mp4">
+                </video>
+            </div>
+            <div class="video-card">
+                <h3>🎵 Qawali -"I have always had the utmost respect for you."</h3>
+                <video controls playsinline preload="metadata">
+                    <source src="qawali.mp4" type="video/mp4">
+                </video>
+            </div>
+        </div>
+
+        <!-- Pair 6: Teri Chahe Zamana -->
+        <div class="video-pair">
+            <div class="video-card">
+                <h3>🎶 "I will wait for you, even if it takes lifetimes</h3>
+                <video controls playsinline preload="metadata">
+                    <source src="Raah Dekhenge Teri Chahe Zamane Lag ja a.mp4" type="video/mp4">
+                </video>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Generate hearts
+        const heartsContainer = document.getElementById('hearts');
+        const heartSymbols = ['💖', '💕', '💗', '💘', '💝', '❤️', '💟'];
+        for (let i = 0; i < 25; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 8 + 8) + 's';
+            heart.style.animationDelay = Math.random() * 10 + 's';
+            heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            heartsContainer.appendChild(heart);
+        }
+    </script>
+</body>
+</html>

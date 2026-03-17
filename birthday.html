@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Early Birthday - For Zanib 🎂</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a3a 0%, #2d1f3d 50%, #0f0f23 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Balloons Container */
+        .balloons {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .balloon {
+            position: absolute;
+            bottom: -150px;
+            width: 80px;
+            height: 100px;
+            border-radius: 50%;
+            animation: floatUp linear infinite;
+            opacity: 0.85;
+            box-shadow: inset -10px -10px 20px rgba(0,0,0,0.2);
+        }
+
+        .balloon::before {
+            content: '';
+            position: absolute;
+            top: 95px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 60px;
+            background: rgba(255,255,255,0.6);
+        }
+
+        .balloon::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 15px;
+            height: 25px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            transform: rotate(30deg);
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.85;
+            }
+            100% {
+                transform: translateY(-120vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Different balloon colors */
+        .balloon:nth-child(1) { background: #ff6b6b; left: 5%; animation-duration: 12s; animation-delay: 0s; }
+        .balloon:nth-child(2) { background: #ffd93d; left: 15%; animation-duration: 14s; animation-delay: 1s; }
+        .balloon:nth-child(3) { background: #6bcb77; left: 25%; animation-duration: 11s; animation-delay: 2s; }
+        .balloon:nth-child(4) { background: #4d96ff; left: 35%; animation-duration: 13s; animation-delay: 0.5s; }
+        .balloon:nth-child(5) { background: #ff69b4; left: 45%; animation-duration: 15s; animation-delay: 1.5s; }
+        .balloon:nth-child(6) { background: #a855f7; left: 55%; animation-duration: 12s; animation-delay: 2.5s; }
+        .balloon:nth-child(7) { background: #f97316; left: 65%; animation-duration: 14s; animation-delay: 0.8s; }
+        .balloon:nth-child(8) { background: #22d3ee; left: 75%; animation-duration: 11s; animation-delay: 1.8s; }
+        .balloon:nth-child(9) { background: #ec4899; left: 85%; animation-duration: 13s; animation-delay: 3s; }
+        .balloon:nth-child(10) { background: #84cc16; left: 92%; animation-duration: 15s; animation-delay: 2.2s; }
+        .balloon:nth-child(11) { background: #f472b6; left: 10%; animation-duration: 16s; animation-delay: 4s; }
+        .balloon:nth-child(12) { background: #fbbf24; left: 30%; animation-duration: 12s; animation-delay: 3.5s; }
+        .balloon:nth-child(13) { background: #34d399; left: 50%; animation-duration: 14s; animation-delay: 4.5s; }
+        .balloon:nth-child(14) { background: #818cf8; left: 70%; animation-duration: 11s; animation-delay: 5s; }
+        .balloon:nth-child(15) { background: #fb7185; left: 88%; animation-duration: 13s; animation-delay: 5.5s; }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 15px;
+            height: 15px;
+            top: -20px;
+            animation: confettiFall linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0.7;
+            }
+        }
+
+        /* Main Container */
+        .container {
+            text-align: center;
+            color: white;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+            margin: 0 auto;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(45deg, #ff69b4, #ffd700, #ff6b6b, #4d96ff);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: none;
+            margin-bottom: 10px;
+            animation: gradientShift 3s ease infinite, glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 10px rgba(255, 105, 180, 0.5)); }
+            to { filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.8)); }
+        }
+
+        .subtitle {
+            font-size: 1.8rem;
+            color: #ffd700;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        .cake {
+            font-size: 8rem;
+            margin: 20px 0;
+            animation: bounce 1s infinite;
+            filter: drop-shadow(0 0 20px rgba(255, 182, 193, 0.8));
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) rotate(-3deg); }
+            50% { transform: translateY(-25px) rotate(3deg); }
+        }
+
+        /* Message Card */
+        .message-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px 0;
+            max-width: 700px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .message-card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: rgba(255,255,255,0.95);
+            text-align: left;
+            font-style: italic;
+        }
+
+        .message-card .highlight {
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        .prayer-text {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .back-btn {
+            margin-top: 30px;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(255, 105, 180, 0.4);
+        }
+
+        .back-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 40px rgba(255, 105, 180, 0.6);
+        }
+
+        /* Stars decoration */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        /* Music Overlay Styles */
+        .music-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            cursor: pointer;
+            transition: opacity 0.5s ease;
+        }
+
+        .music-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .play-btn {
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            color: white;
+            padding: 25px 50px;
+            font-size: 1.5rem;
+            border-radius: 50px;
+            animation: pulse 1.5s infinite;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.5);
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            h1 { font-size: 2.2rem; }
+            .subtitle { font-size: 1.3rem; }
+            .cake { font-size: 5rem; }
+            .message-card { padding: 20px; margin: 10px; }
+            .message-card p { font-size: 0.95rem; }
+        }
+
+        /* iPhone 12/13/14 responsive */
+        @media (max-width: 768px) {
+            .back-btn {
+                top: 15px;
+                left: 15px;
+                width: 45px;
+                height: 45px;
+            }
+            
+            .container {
+                padding: 20px 15px;
+                padding-top: 70px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (min-width: 390px) and (max-width: 414px) {
+            .container {
+                padding: 15px 12px;
+                padding-top: 65px;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Back Button */
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+
+        .back-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Back Button -->
+    <a href="main.html" class="back-btn" title="Go Back">
+        <svg viewBox="0 0 24 24">
+            <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+        </svg>
+    </a>
+
+    <!-- Balloons -->
+    <div class="balloons">
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+        <div class="balloon"></div>
+    </div>
+
+    <!-- Stars Background -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Auto-play Music - with mobile optimization -->
+    <audio id="birthdayMusic" loop preload="auto">
+        <source src="Zanib_Birthday_Music/birthday.mp3" type="audio/mpeg">
+    </audio>
+    
+    <!-- Click to Play Overlay -->
+    <div id="musicOverlay" class="music-overlay" onclick="playMusic()">
+        <div class="play-btn">🎵 Click to Play Music 🎵</div>
+    </div>
+    
+    <div class="container">
+        <h1>🎉 Happy Early Birthday 🎂</h1>
+        <p class="subtitle">For the most special person - Zanib 💕</p>
+        <div class="cake">🎂</div>
+        
+        <div class="message-card">
+            <p>
+                I know your birthday is on <span class="highlight">16 April</span>, but I'm wishing you a little early… because I don't know if I'll get the chance to say it that day. I want you to know that even from afar, my thoughts and prayers are with you, and I hope that this year brings you everything you truly deserve.
+            </p>
+            <p class="prayer-text">
+                I pray that Allah fills your life with endless <span class="highlight">happiness, peace, and beautiful moments</span>. May every day of your life bring you closer to the dreams you carry in your heart. May He remove every sadness, every worry, and every difficulty from your path, and surround you with people who truly value, respect, and uplift you. May your heart always feel light, your smile always be genuine, and your soul always remain calm and strong.
+            </p>
+            <p>
+                You deserve a life where your happiness never depends on anyone else, but still feels abundant when shared. I pray that Allah gives you the <span class="highlight">courage to overcome every challenge</span>, the patience to wait for the right moments, and the wisdom to make the best decisions for your life. May your journey be filled with love, laughter, and endless opportunities that make you feel proud of yourself every single day.
+            </p>
+            <p>
+                Even if life leads us down different paths, my prayers for you will always remain the same. May Allah protect your heart from pain, jealousy, and dishonesty. May He bless you with people who genuinely care for you and who help you grow spiritually, emotionally, and mentally. May you never feel alone in this world, and may every moment of your life be guided by <span class="highlight">light, kindness, and grace</span>.
+            </p>
+            <p>
+                I also pray that Allah grants you success in every step you take, in your work, your dreams, and every relationship in your life. May your health be strong, your mind clear, and your soul full of peace. May every challenge you face turn into a lesson that brings you closer to your goals, and may every decision you make lead you toward <span class="highlight">happiness, contentment, and fulfillment</span>.
+            </p>
+            <p>
+                You deserve more than temporary joys — you deserve <span class="highlight">lasting happiness, love that feels pure, and moments that make your heart smile for years to come</span>. I hope that even in small, simple ways, life surprises you with reasons to laugh, to feel appreciated, and to remember that you are valued beyond measure.
+            </p>
+            <p>
+                <span class="highlight">Happy Early Birthday once again!</span> My heart truly hopes this coming year brings you peace, love, and all the happiness you have ever wished for. May Allah's mercy always be with you, may His guidance light your path, and may your life be filled with beautiful memories that you will cherish forever. No matter what happens, my prayers and good wishes will always be with you — quietly, sincerely, and endlessly.
+            </p>
+            <p>
+                You are thought of, cared for, and remembered today and always. May this new year of your life be your best one yet. 🌸✨
+            </p>
+        </div>
+        
+        <button class="back-btn" onclick="window.location.href='main.html'">Back</button>
+    </div>
+    
+    <script>
+        const music = document.getElementById('birthdayMusic');
+        const overlay = document.getElementById('musicOverlay');
+        
+        function playMusic() {
+            music.play().then(() => {
+                overlay.classList.add('hidden');
+            }).catch(error => {
+                console.log('Auto-play was prevented. User interaction needed.');
+            });
+        }
+        
+        window.addEventListener('load', function() {
+            music.play().then(() => {
+                overlay.classList.add('hidden');
+            }).catch(error => {
+                console.log('Auto-play blocked by browser. Showing play button.');
+            });
+        });
+        
+        overlay.addEventListener('click', playMusic);
+
+        // Generate stars
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 50; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 2 + 's';
+            star.style.opacity = Math.random() * 0.5 + 0.3;
+            starsContainer.appendChild(star);
+        }
+
+        // Generate extra confetti
+        const colors = ['#ff6b6b', '#ffd93d', '#6bcb77', '#4d96ff', '#ff69b4', '#a855f7'];
+        for (let i = 0; i < 30; i++) {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = Math.random() * 100 + '%';
+            confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.animationDuration = (Math.random() * 3 + 5) + 's';
+            confetti.style.animationDelay = Math.random() * 5 + 's';
+            document.body.appendChild(confetti);
+        }
+    </script>
+</body>
+</html>

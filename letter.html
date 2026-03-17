@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Letter For You</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(to bottom, #0a0a1a 0%, #1a1a3a 50%, #0d0d2b 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            position: relative;
+            perspective: 1000px;
+        }
+
+        /* Stars Container */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite ease-in-out;
+            box-shadow: 0 0 10px white, 0 0 20px white;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Moon */
+        .moon {
+            position: absolute;
+            top: 8%;
+            right: 15%;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle at 30% 30%, #fffef0 0%, #f5f5dc 50%, #e8e8d0 100%);
+            border-radius: 50%;
+            box-shadow: 
+                0 0 60px rgba(255, 255, 240, 0.6),
+                0 0 120px rgba(255, 255, 220, 0.4),
+                inset -15px -15px 30px rgba(200, 200, 180, 0.3);
+            z-index: 2;
+            animation: moonGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes moonGlow {
+            0%, 100% { box-shadow: 0 0 60px rgba(255, 255, 240, 0.6), 0 0 120px rgba(255, 255, 220, 0.4), inset -15px -15px 30px rgba(200, 200, 180, 0.3); }
+            50% { box-shadow: 0 0 80px rgba(255, 255, 240, 0.8), 0 0 150px rgba(255, 255, 220, 0.5), inset -15px -15px 30px rgba(200, 200, 180, 0.3); }
+        }
+
+        .moon::before {
+            content: '';
+            position: absolute;
+            top: 15%;
+            left: 20%;
+            width: 25px;
+            height: 25px;
+            background: rgba(200, 200, 180, 0.3);
+            border-radius: 50%;
+        }
+
+        .moon::after {
+            content: '';
+            position: absolute;
+            top: 45%;
+            left: 55%;
+            width: 18px;
+            height: 18px;
+            background: rgba(200, 200, 180, 0.2);
+            border-radius: 50%;
+        }
+
+        /* 3D Clouds */
+        .clouds-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 3;
+            pointer-events: none;
+            transform-style: preserve-3d;
+        }
+
+        .cloud-3d {
+            position: absolute;
+            transform-style: preserve-3d;
+            animation: cloudFloat 20s ease-in-out infinite;
+        }
+
+        .cloud-layer {
+            position: absolute;
+            background: linear-gradient(180deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.05) 100%);
+            border-radius: 50%;
+            filter: blur(15px);
+        }
+
+        @keyframes cloudFloat {
+            0%, 100% { transform: translateX(0) translateY(0) rotateY(0deg); }
+            25% { transform: translateX(50px) translateY(-10px) rotateY(5deg); }
+            50% { transform: translateX(100px) translateY(0) rotateY(0deg); }
+            75% { transform: translateX(50px) translateY(10px) rotateY(-5deg); }
+        }
+
+        @keyframes cloudDrift {
+            0% { transform: translateX(-200px) translateZ(0); }
+            100% { transform: translateX(calc(100vw + 200px)) translateZ(0); }
+        }
+
+        /* Shooting Stars */
+        .shooting-star {
+            position: absolute;
+            width: 150px;
+            height: 3px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.9), rgba(255,255,255,0.3), transparent);
+            opacity: 0;
+            z-index: 4;
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(255,255,255,0.8);
+        }
+
+        @keyframes shoot {
+            0% { opacity: 1; transform: translateX(0) translateY(0) scale(1); }
+            50% { opacity: 1; }
+            100% { opacity: 0; transform: translateX(400px) translateY(400px) scale(0.5); }
+        }
+
+        /* 3D Stars Background Layer */
+        .stars-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            transform: translateZ(-500px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Back Button */
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+
+        .back-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            padding-top: 80px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .letter {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.3),
+                0 0 50px rgba(255, 182, 193, 0.1);
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .letter h1 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 30px;
+            color: #ffb6c1;
+            text-shadow: 0 0 30px rgba(255, 182, 193, 0.8), 0 0 60px rgba(255, 182, 193, 0.4);
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 30px rgba(255, 182, 193, 0.6), 0 0 60px rgba(255, 182, 193, 0.3); }
+            50% { text-shadow: 0 0 50px rgba(255, 182, 193, 1), 0 0 100px rgba(255, 182, 193, 0.6); }
+        }
+
+        .letter-content {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            text-align: justify;
+            color: #fff;
+            opacity: 0.9;
+        }
+
+        .letter-content p {
+            margin-bottom: 20px;
+            text-indent: 30px;
+        }
+
+        .highlight {
+            color: #ffb6c1;
+            font-weight: 500;
+        }
+
+        .emoji {
+            font-size: 1.3rem;
+        }
+
+        .video-section {
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        .video-section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #ffb6c1;
+        }
+
+        video {
+            width: 100%;
+            max-width: 700px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            cursor: pointer;
+        }
+
+        .play-hint {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #aaa;
+            font-style: italic;
+        }
+
+        /* Side Video Button */
+        .side-video-btn {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+            border: none;
+            border-radius: 15px;
+            padding: 12px 15px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.5);
+            transition: all 0.3s ease;
+            max-width: 180px;
+        }
+
+        /* Small Top Right Video - Zanib Video */
+        .small-top-video {
+            position: fixed;
+            top: 80px;
+            right: 15px;
+            width: 200px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(255, 105, 180, 0.4);
+            z-index: 150;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 182, 193, 0.5);
+        }
+
+        .small-top-video:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 35px rgba(255, 105, 180, 0.6);
+        }
+
+        .small-top-video video {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .small-video-label {
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.7);
+            color: #ffb6c1;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            white-space: nowrap;
+            font-weight: bold;
+        }
+
+        .side-video-btn:hover {
+            transform: translateY(-50%) scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 105, 180, 0.7);
+        }
+
+        .side-video-btn .video-name {
+            color: white;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-align: center;
+            line-height: 1.3;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            animation: glowText 2s ease-in-out infinite;
+        }
+
+        .side-video-btn .play-icon {
+            display: block;
+            margin: 8px auto 5px;
+            width: 30px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .side-video-btn .play-icon svg {
+            width: 16px;
+            height: 16px;
+            fill: white;
+            margin-left: 2px;
+        }
+
+        @keyframes glowText {
+            0%, 100% { text-shadow: 0 0 10px rgba(255, 255, 255, 0.5); }
+            50% { text-shadow: 0 0 20px rgba(255, 255, 255, 0.9), 0 0 30px rgba(255, 182, 193, 0.8); }
+        }
+
+        /* Side Video Modal */
+        .video-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-modal.active {
+            display: flex;
+        }
+
+        .video-modal video {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 15px;
+            box-shadow: 0 0 50px rgba(255, 105, 180, 0.5);
+        }
+
+        .video-modal .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 40px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .video-modal .close-modal:hover {
+            color: #ff69b4;
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 768px) {
+            .side-video-btn {
+                right: 10px;
+                padding: 10px 12px;
+                max-width: 140px;
+            }
+            
+            .side-video-btn .video-name {
+                font-size: 0.65rem;
+            }
+        }
+
+        /* Music Player Styles */
+        .music-player {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .music-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.6);
+        }
+
+        .music-btn svg {
+            width: 25px;
+            height: 25px;
+            fill: white;
+        }
+
+        .music-status {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .music-player:hover .music-status {
+            opacity: 1;
+        }
+
+        /* Responsive for iPhone 12/13/14 */
+        @media (max-width: 768px) {
+            .back-btn {
+                top: 15px;
+                left: 15px;
+                width: 45px;
+                height: 45px;
+            }
+            
+            .container {
+                padding: 20px 15px;
+                padding-top: 70px;
+            }
+            
+            .letter {
+                padding: 25px 15px;
+                border-radius: 15px;
+            }
+            
+            .letter h1 {
+                font-size: 1.5rem;
+                margin-bottom: 20px;
+            }
+            
+            .letter-content {
+                font-size: 0.95rem;
+                line-height: 1.7;
+                text-align: left;
+            }
+            
+            .letter-content p {
+                text-indent: 20px;
+                margin-bottom: 15px;
+            }
+            
+            .video-section {
+                margin-top: 30px;
+            }
+            
+            .video-section h2 {
+                font-size: 1.3rem;
+            }
+            
+            video {
+                border-radius: 10px;
+            }
+            
+            .music-btn {
+                width: 50px;
+                height: 50px;
+            }
+        }
+
+        /* iPhone 12/13/14 specific */
+        @media (min-width: 390px) and (max-width: 414px) {
+            .container {
+                padding: 15px 12px;
+                padding-top: 65px;
+            }
+            
+            .letter {
+                padding: 20px 12px;
+            }
+            
+            .letter h1 {
+                font-size: 1.4rem;
+            }
+            
+            .letter-content {
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Mobile Responsive Styles */
+        @media (max-width: 480px) {
+            body {
+                overflow-x: hidden;
+            }
+            
+            .back-btn {
+                width: 42px !important;
+                height: 42px !important;
+                top: 12px !important;
+                left: 12px !important;
+            }
+            
+            .container {
+                padding: 15px 10px;
+                padding-top: 70px;
+            }
+            
+            .letter {
+                padding: 20px 12px;
+                border-radius: 15px;
+            }
+            
+            .letter h1 {
+                font-size: 1.3rem;
+                margin-bottom: 15px;
+            }
+            
+            .letter-content {
+                font-size: 0.85rem;
+                line-height: 1.6;
+            }
+            
+            .letter-content p {
+                text-indent: 15px;
+                margin-bottom: 12px;
+            }
+            
+            .video-section {
+                margin-top: 25px;
+            }
+            
+            .video-section h2 {
+                font-size: 1.1rem;
+            }
+            
+            .play-hint {
+                font-size: 0.8rem;
+            }
+            
+            .music-btn {
+                width: 45px !important;
+                height: 45px !important;
+                bottom: 15px !important;
+                right: 15px !important;
+            }
+            
+            .moon {
+                width: 60px !important;
+                height: 60px !important;
+                top: 4% !important;
+                right: 8% !important;
+            }
+        }
+
+        /* iPhone Notch Support */
+        @supports (padding: max(0px)) {
+            body {
+                padding-left: max(20px, env(safe-area-inset-left));
+                padding-right: max(20px, env(safe-area-inset-right));
+                padding-top: max(20px, env(safe-area-inset-top));
+                padding-bottom: max(20px, env(safe-area-inset-bottom));
+            }
+        }
+
+        /* Touch optimization */
+        @media (hover: none) and (pointer: coarse) {
+            .back-btn,
+            .music-btn {
+                -webkit-tap-highlight-color: transparent;
+                tap-highlight-color: transparent;
+            }
+            
+            .back-btn:active,
+            .music-btn:active {
+                transform: scale(0.95);
+            }
+            
+            video {
+                -webkit-tap-highlight-color: transparent;
+            }
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 3D Stars Background -->
+    <div class="stars-layer" id="starsLayer"></div>
+
+    <!-- Stars -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Moon -->
+    <div class="moon"></div>
+
+    <!-- 3D Clouds -->
+    <div class="clouds-container" id="clouds"></div>
+
+    <!-- Back Button -->
+    <a href="main.html" class="back-btn" title="Go Back">
+        <svg viewBox="0 0 24 24">
+            <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+        </svg>
+    </a>
+
+    <!-- Small Top Right Video - Zanib Video -->
+    <div class="small-top-video" id="smallTopVideo">
+        <video id="zanibVideo" playsinline preload="metadata" muted controls>
+            <source src="tara wich wasdiya jaan jutt di...zanib.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="small-video-label">🎬 Zanib</div>
+    </div>
+
+    <div class="container">
+        <div class="letter">
+            <h1>💕 A Letter For You 💕</h1>
+            
+            <div class="letter-content">
+                <p>
+                    I know you might be scolding me right now, or thinking that all of this is nonsense… yet my heart insists that I speak, so here I am saying it.
+                </p>
+                
+                <p>
+                    Even today, I still don't fully understand this feeling… I never met you in real life, never saw you face to face. And I know that maybe you never truly loved me either. Still, somehow, after you left, my heart never made space for anyone else. Sometimes I wonder what kind of feeling this is… one that is both hard to understand and impossible to forget.
+                </p>
+                
+                <p>
+                    I had once told you something — just as I love my mother with truth, respect, and all my heart, I love you with the same honesty and sincerity. And no one can ever take my mother's place… perhaps that is why giving your place to someone else feels impossible for me as well.
+                </p>
+                
+                <p>
+                    And one thing I wholeheartedly acknowledge… you are truly an incredible person. Not just good, but extraordinarily good. I don't just say this — I feel it. When you loved me, your love was pure, real, and unmatched. You are someone who loves not just with words, but with your heart.
+                </p>
+                
+                <p>
+                    Your character is like pure gold — honest, clean, and precious. Honestly, I would even call it a diamond: strong, shining, flawless. In today's world, a heart this pure and a character this genuine is extremely rare.
+                </p>
+                
+                <p>
+                    I could call you the moon, but even the moon has its flaws… your character has none. That is why you seem more beautiful to me than the moon itself. True beauty doesn't lie in the face but in the heart and intentions — and your heart is unbelievably pure.
+                </p>
+                
+                <p>
+                    Yes, you are a little crazy sometimes <span class="emoji">😄</span>, but it's the kind of playful craziness that makes anyone smile. Maybe that's why you feel so real — completely genuine, utterly authentic.
+                </p>
+                
+                <p>
+                    I still remember when you told me, "Never even think about a second marriage in life." I laughed and said, "I don't know if the first one will even happen." At the time, it felt like a joke… but now I realize that those words carried your care and genuine love.
+                </p>
+                
+                <p>
+                    Honestly, one thing about you has always stayed with me: your heart is pure, your intentions are pure, and your character is invaluable. In a world full of superficiality, true value lies in a person's character — and yours is one of those rare characters that commands respect naturally.
+                </p>
+                
+                <p>
+                    Wherever you are, and with whoever you are, I pray that Allah always keeps you happy. May your life be filled with peace, respect, and every joy you deserve. I pray from the bottom of my heart that Allah protects you from every sorrow and makes every path in your life easy and bright.
+                </p>
+                
+                <p class="highlight">
+                    And yes… a little crazy thing to add: I am still waiting for you, and I will continue to wait. I know maybe you'll never come back… but who can stop a heart from hoping?
+                </p>
+                
+                <p>
+                    Who knows… at some twist of life, someday, you might come back. Whether it's 10 years later, 20 years later… or even 60 years later.
+                </p>
+                
+                <p>
+                    If I'm still alive then, I will probably just smile and quietly say:
+                </p>
+                
+                <p class="highlight" style="text-align: center; font-size: 1.3rem;">
+                    "Look… I'm still right here." 💕
+                </p>
+            </div>
+
+            <!-- Video Section -->
+            <div class="video-section">
+                <h2>🎬 Raah Dekhenge Teri...</h2>
+                <video id="myVideo" controls playsinline preload="metadata">
+                    <source src="Raah Dekhenge Teri Chahe Zamane Lag ja a.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <p class="play-hint">Click to play the video 🎥</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Music Player -->
+    <div class="music-player">
+        <div class="music-status" id="musicStatus">🎵 Tu Ki Jane Pyar Mera - Playing</div>
+        <button class="music-btn" id="musicBtn" onclick="toggleMusic()">
+            <svg id="musicIcon" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="backgroundMusic" loop autoplay muted>
+        <source src="Tu ki jane pyar mera.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Create Stars
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 300; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = Math.random() * 4 + 1 + 'px';
+                star.style.height = star.style.width;
+                star.style.animationDelay = Math.random() * 3 + 's';
+                star.style.animationDuration = (Math.random() * 2 + 1) + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Create 3D Clouds
+        function createClouds() {
+            const cloudsContainer = document.getElementById('clouds');
+            
+            for (let i = 0; i < 15; i++) {
+                const cloudWrapper = document.createElement('div');
+                cloudWrapper.className = 'cloud-3d';
+                cloudWrapper.style.top = (Math.random() * 50 + 5) + '%';
+                cloudWrapper.style.left = (Math.random() * 100 - 50) + '%';
+                cloudWrapper.style.animationDelay = Math.random() * 20 + 's';
+                cloudWrapper.style.animationDuration = (Math.random() * 10 + 15) + 's';
+                
+                for (let j = 0; j < 5; j++) {
+                    const layer = document.createElement('div');
+                    layer.className = 'cloud-layer';
+                    layer.style.width = (Math.random() * 100 + 80) + 'px';
+                    layer.style.height = (Math.random() * 50 + 30) + 'px';
+                    layer.style.left = (j * 30) + 'px';
+                    layer.style.top = (Math.random() * 20 - 10) + 'px';
+                    layer.style.transform = `translateZ(${j * 30}px)`;
+                    layer.style.opacity = 0.3 + (j * 0.1);
+                    cloudWrapper.appendChild(layer);
+                }
+                
+                cloudsContainer.appendChild(cloudWrapper);
+            }
+
+            for (let i = 0; i < 10; i++) {
+                const cloud = document.createElement('div');
+                cloud.className = 'cloud-layer';
+                cloud.style.position = 'absolute';
+                cloud.style.top = (Math.random() * 60 + 10) + '%';
+                cloud.style.width = (Math.random() * 250 + 150) + 'px';
+                cloud.style.height = (Math.random() * 80 + 50) + 'px';
+                cloud.style.animation = `cloudDrift ${Math.random() * 30 + 30}s linear infinite`;
+                cloud.style.animationDelay = (Math.random() * 30) + 's';
+                cloud.style.opacity = 0.15;
+                cloud.style.transform = `translateZ(${Math.random() * 100}px)`;
+                cloudsContainer.appendChild(cloud);
+            }
+        }
+
+        // Create Shooting Stars
+        function createShootingStars() {
+            setInterval(() => {
+                const star = document.createElement('div');
+                star.className = 'shooting-star';
+                star.style.left = Math.random() * 60 + '%';
+                star.style.top = Math.random() * 40 + '%';
+                star.style.animation = 'shoot 1.2s ease-out forwards';
+                
+                document.body.appendChild(star);
+                
+                setTimeout(() => {
+                    star.remove();
+                }, 1200);
+            }, 3000);
+        }
+
+        // Initialize background elements
+        createStars();
+        createClouds();
+        createShootingStars();
+
+        // Music Player Logic
+        const backgroundMusic = document.getElementById('backgroundMusic');
+        const musicBtn = document.getElementById('musicBtn');
+        const musicIcon = document.getElementById('musicIcon');
+        const musicStatus = document.getElementById('musicStatus');
+        const video = document.getElementById('myVideo');
+        const zanibVideo = document.getElementById('zanibVideo');
+        const smallTopVideo = document.getElementById('smallTopVideo');
+
+        let isPlaying = false;
+        let musicSavedTime = 0;
+
+        window.addEventListener('load', function() {
+            backgroundMusic.muted = false;
+            const playPromise = backgroundMusic.play();
+            
+            if (playPromise !== undefined) {
+                playPromise.then(_ => {
+                    isPlaying = true;
+                    updateMusicIcon();
+                })
+                .catch(error => {
+                    isPlaying = false;
+                    updateMusicIcon();
+                });
+            }
+        });
+
+        function toggleMusic() {
+            if (isPlaying) {
+                pauseMusic();
+            } else {
+                playMusic();
+            }
+        }
+
+        function playMusic() {
+            backgroundMusic.muted = false;
+            backgroundMusic.currentTime = musicSavedTime;
+            backgroundMusic.play();
+            isPlaying = true;
+            updateMusicIcon();
+            musicStatus.textContent = '🎵 Tu Ki Jane Pyar Mera - Playing';
+        }
+
+        function pauseMusic() {
+            musicSavedTime = backgroundMusic.currentTime;
+            backgroundMusic.pause();
+            isPlaying = false;
+            updateMusicIcon();
+            musicStatus.textContent = '⏸️ Paused at ' + formatTime(musicSavedTime);
+        }
+
+        function updateMusicIcon() {
+            if (isPlaying) {
+                musicIcon.innerHTML = '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>';
+            } else {
+                musicIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+            }
+        }
+
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return mins + ':' + (secs < 10 ? '0' : '') + secs;
+        }
+
+        video.addEventListener('play', function() {
+            musicSavedTime = backgroundMusic.currentTime;
+            backgroundMusic.pause();
+            isPlaying = false;
+            updateMusicIcon();
+            musicStatus.textContent = '⏸️ Paused - Video Playing';
+        });
+
+        video.addEventListener('ended', function() {
+            backgroundMusic.currentTime = musicSavedTime;
+            backgroundMusic.play();
+            isPlaying = true;
+            updateMusicIcon();
+            musicStatus.textContent = '🎵 Tu Ki Jane Pyar Mera - Resumed';
+        });
+
+        video.addEventListener('seeking', function() {
+            if (!video.paused) {
+                musicSavedTime = backgroundMusic.currentTime;
+            }
+        });
+
+        // Zanib Video - Top Right Small Video Interaction with Music
+        let zanibVideoSavedTime = 0;
+        let zanibVideoWasPlaying = false;
+
+        // Click on small video to play/pause
+        smallTopVideo.addEventListener('click', function() {
+            if (zanibVideo.paused) {
+                zanibVideo.play();
+            } else {
+                zanibVideo.pause();
+            }
+        });
+
+        // When zanib video starts playing - stop background music
+        zanibVideo.addEventListener('play', function() {
+            zanibVideoSavedTime = backgroundMusic.currentTime;
+            backgroundMusic.pause();
+            isPlaying = false;
+            updateMusicIcon();
+            musicStatus.textContent = '⏸️ Paused - Zanib Video Playing';
+        });
+
+        // When zanib video ends - resume background music from saved position
+        zanibVideo.addEventListener('ended', function() {
+            backgroundMusic.muted = false;
+            backgroundMusic.currentTime = zanibVideoSavedTime;
+            backgroundMusic.play();
+            isPlaying = true;
+            updateMusicIcon();
+            musicStatus.textContent = '🎵 Tu Ki Jane Pyar Mera - Resumed';
+        });
+
+        // When zanib video is paused - keep music paused
+        zanibVideo.addEventListener('pause', function() {
+            zanibVideoWasPlaying = true;
+            zanibVideoSavedTime = zanibVideo.currentTime;
+        });
+
+        // When zanib video is clicked and playing - don't auto-resume music
+        zanibVideo.addEventListener('click', function() {
+            if (zanibVideo.paused && zanibVideoWasPlaying) {
+                // Video was paused manually, resume from where it was paused
+                backgroundMusic.muted = false;
+                backgroundMusic.currentTime = zanibVideoSavedTime;
+                backgroundMusic.play();
+                isPlaying = true;
+                updateMusicIcon();
+                musicStatus.textContent = '🎵 Tu Ki Jane Pyar Mera - Resumed';
+                zanibVideoWasPlaying = false;
+            }
+        });
+
+        // Auto-play zanib video on page load (muted)
+        window.addEventListener('load', function() {
+            const zanibPlayPromise = zanibVideo.play();
+            if (zanibPlayPromise !== undefined) {
+                zanibPlayPromise.then(_ => {
+                    // Video started playing
+                    zanibVideo.muted = true;
+                })
+                .catch(error => {
+                    // Auto-play was prevented
+                    console.log('Zanib video auto-play was prevented');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
